@@ -111,3 +111,6 @@ Regles proposees :
 - v9 + reserve 25 % de triangles sans SPAWN (41629625) : 29/100 = 29 % -> mauvais, abandonne.
 - Le simulateur local (sim/arena.py) et le bot C# de recherche (sim/search) NE PREDISENT PAS la ladder : ne servent qu'a detecter des bugs.
 - Test en cours : v9 avec SPAWN_ALL_UNTIL = 200 (bot-spawnall.py), pour aller dans le sens inverse de la reserve.
+- Resultat : v9 + SPAWN_ALL_UNTIL=200 (41637565) : 34/61 = 56 % (v9 : 56/92 = 61 %) -> pas mieux, v9 remise en ligne (bot.py = v9).
+- Le rang/score affiche est fige a 604e / 8.58 pour toutes les soumissions recentes : il ne permet plus de comparer. Gold ouvre le 2026-11-05 09:00 UTC.
+- Pistes non testees : defense contre ATTACK, ouverture plus rapide (premiere capture au tour 1-2), vraie recherche en C# (voir sim/search, prototype qui perd contre le boss).
