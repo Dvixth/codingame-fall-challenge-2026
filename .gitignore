@@ -6,3 +6,6 @@ sim/boss/out/
 sim/boss/bin/
 
 referee/
+sim/search/obj/
+sim/search/out/
+sim/search/bin/

@@ -1,0 +1,373 @@
+game 916342856
+options: seed=2770187219824851500
+    units=0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,1_1,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,0_0,1_1,0_0,1_1,0_0,0_0,0
+    edges=0,4_0,21_0,25_0,30_1,5_1,20_1,24_1,31_2,21_2,29_3,20_3,28_4,8_4,21_4,22_4,32_4,39_5,9_5,20_5,23_5,33_5,38_6,12_6,17_6,23_6,26_6,43_7,13_7,16_7,22_7,27_7,42_8,14_8,36_8,39_8,41_9,15_9,37_9,38_9,40_10,13_10,18_10,24_10,31_11,12_11,19_11,25_11,30_12,19_12,26_13,18_13,27_14,42_15,43_16,18_16,22_16,30_16,34_16,35_17,19_17,23_17,31_17,34_17,35_18,31_18,35_19,30_19,34_20,24_20,28_21,25_21,29_22,30_22,32_22,42_23,31_23,33_23,43_24,28_24,31_25,29_25,30_26,37_27,36_28,38_29,39_30,34_31,35_32,42_33,43_34,35_36,41_36,42_37,40_37,43
+    nodes=498,621_1421,338_213,567_1706,392_334,474_1585,485_1209,685_710,274_191,285_1728,674_1115,124_804,835_1030,860_889,99_326,202_1593,757_770,462_1149,497_984,252_935,707_1595,202_324,757_517,442_1402,517_1396,114_523,845_1292,873_627,86_1770,127_149,832_708,624_1211,335_440,290_1479,669_917,560_1002,399_263,70_1656,889_1828,472_91,487_1831,886_88,73_554,206_1365,753
+agents:
+  0 Dvixth (me, agent_id 6844515)
+  1 Konstant (agent_id 6838833, rank 423)
+frame 0
+frame 1 agent 0
+  stderr: t1 tri=0/0 units=3/3 danger=0 targets=[(4, 8, 39)] blocked=[]
+  stdout: MOVE 39 4 1;MOVE 41 8 1;MOVE 29 39 1
+frame 2 agent 1
+  stdout: MOVE 28 38 1;MOVE 38 5 1;MOVE 40 9 1;
+frame 3 agent 0
+  summary: $0 captured 1 triangle
+      $1 captured 1 triangle
+frame 4 agent 0
+  stderr: t2 tri=1/1 units=3/3 danger=11 targets=[(0, 4, 21)] blocked=[]
+  stdout: SPAWN 4 8 39;MOVE 4 0 1;MOVE 8 4 1;MOVE 39 21 1
+frame 5 agent 1
+  stdout: MOVE 5 38 1;MOVE 9 37 1;MOVE 38 9 1;SPAWN 5 9 38;
+frame 6 agent 0
+  summary: $0 spawned 1 unit
+      $1 spawned 1 unit
+frame 7 agent 0
+  summary: $1 captured 1 triangle
+frame 8 agent 0
+  stderr: t3 tri=0/1 units=4/4 danger=1 targets=[(0, 4, 21), (0, 21, 25)] blocked=[4, 8, 39]
+  stdout: MOVE 4 0 2;MOVE 4 21 1;MOVE 0 25 1
+frame 9 agent 1
+  stdout: MOVE 5 23 1;MOVE 9 5 1;MOVE 37 43 1;MOVE 38 28 1;SPAWN 37 9 40;
+frame 10 agent 0
+  summary: $1 spawned 1 unit
+frame 11 agent 0
+  summary: $0 captured 1 triangle
+      $1 captured 2 triangles
+frame 12 agent 0
+  stderr: t4 tri=1/2 units=4/5 danger=1 targets=[(0, 4, 21)] blocked=[]
+  stdout: SPAWN 21 0 25;MOVE 0 4 1;MOVE 25 11 1
+frame 13 agent 1
+  stdout: MOVE 5 1 1;MOVE 23 6 1;MOVE 28 24 1;MOVE 37 26 1;SPAWN 23 5 33;
+frame 14 agent 0
+  summary: $0 spawned 1 unit
+      $1 spawned 1 unit
+frame 15 agent 0
+  summary: $0 captured 1 triangle
+      $1 captured 1 triangle
+frame 16 agent 0
+  stderr: t5 tri=1/2 units=5/6 danger=11 targets=[(0, 25, 30), (11, 25, 30), (11, 19, 30)] blocked=[0, 21, 25]
+  stdout: SPAWN 4 0 21;MOVE 21 11 1;MOVE 11 19 1;MOVE 0 30 1;MOVE 21 2 1;MOVE 4 8 1
+frame 17 agent 1
+  stdout: MOVE 6 17 1;MOVE 23 31 1;MOVE 26 12 1;MOVE 43 37 1;SPAWN 6 23 43;SPAWN 23 33 43;
+frame 18 agent 0
+  summary: $0 spawned 1 unit
+      $1 spawned 2 units
+frame 19 agent 0
+  summary: $1 captured 4 triangles
+frame 20 agent 0
+  stderr: t6 tri=0/4 units=6/8 danger=18 targets=[(0, 25, 30), (11, 25, 30), (11, 19, 30), (19, 30, 34)] blocked=[0, 4, 21, 25]
+  stdout: MOVE 25 11 1;MOVE 4 30 1;MOVE 30 34 1;MOVE 2 21 1;MOVE 8 36 1
+frame 21 agent 1
+  stdout: MOVE 1 5 1;MOVE 6 12 1;MOVE 12 19 1;MOVE 17 34 1;MOVE 23 31 1;MOVE 24 20 1;MOVE 31 35 1;MOVE 37 40 1;SPAWN 24 1 31;SPAWN 12 6 26;SPAWN 17 6 23;
+frame 22 agent 0
+  summary: $1 spawned 3 units
+frame 23 agent 0
+  summary: $1 captured 3 triangles
+frame 24 agent 0
+  stderr: t7 tri=0/4 units=6/11 danger=12 targets=[(0, 25, 30), (11, 25, 30), (11, 19, 30)] blocked=[0, 4, 21, 25]
+  stdout: MOVE 34 19 1;MOVE 0 30 1;MOVE 21 2 1;MOVE 36 8 1
+frame 25 agent 1
+  stdout: MOVE 5 23 1;MOVE 12 19 2;MOVE 19 34 1;MOVE 20 24 1;MOVE 24 28 1;MOVE 31 18 1;MOVE 34 16 1;MOVE 35 34 1;MOVE 40 37 1;SPAWN 5 1 20;SPAWN 20 1 24;SPAWN 31 17 23;
+frame 26 agent 0
+  summary: $1 spawned 3 units
+frame 27 agent 0
+  summary: $1 captured 6 triangles
+frame 28 agent 0
+  stderr: t8 tri=0/7 units=6/14 danger=10 targets=[(11, 19, 30), (11, 25, 30)] blocked=[]
+  stdout: MOVE 30 19 1;MOVE 2 25 1;MOVE 8 30 1
+frame 29 agent 1
+  stdout: MOVE 5 9 1;MOVE 17 34 1;MOVE 18 13 1;MOVE 19 11 1;MOVE 20 5 1;MOVE 23 6 1;MOVE 24 31 1;MOVE 28 24 1;MOVE 31 23 1;MOVE 34 30 2;MOVE 37 43 1;SPAWN 28 3 20;SPAWN 18 16 35;SPAWN 17 31 35;
+frame 30 agent 0
+  summary: $1 spawned 3 units
+frame 31 agent 0
+  summary: $1 captured 7 triangles
+frame 32 agent 0
+  stderr: t9 tri=0/11 units=6/17 danger=24 targets=[(2, 21, 29), (21, 25, 29), (0, 4, 21), (0, 21, 25)] blocked=[]
+  stdout: MOVE 19 0 1;MOVE 21 2 1;MOVE 11 21 1;MOVE 19 25 1;MOVE 19 29 1
+frame 33 agent 1
+  stdout: MOVE 5 20 1;MOVE 9 15 1;MOVE 11 12 1;MOVE 13 27 1;MOVE 16 7 1;MOVE 18 10 1;MOVE 23 31 1;MOVE 24 28 1;MOVE 28 24 1;MOVE 30 22 1;MOVE 31 23 1;MOVE 34 16 1;MOVE 43 37 1;SPAWN 9 5 38;SPAWN 13 10 18;SPAWN 31 18 35;SPAWN 33 23 43;
+frame 34 agent 0
+  summary: $1 spawned 4 units
+frame 35 agent 0
+  summary: $1 captured 4 triangles
+frame 36 agent 0
+  stderr: t10 tri=0/11 units=6/21 danger=27 targets=[(0, 21, 25), (2, 21, 29), (21, 25, 29), (0, 4, 21)] blocked=[]
+  stdout: MOVE 30 0 1;MOVE 25 21 1;MOVE 11 25 1;MOVE 11 29 1
+frame 37 agent 1
+  stdout: MOVE 6 23 1;MOVE 7 42 1;MOVE 10 18 1;MOVE 12 19 1;MOVE 13 7 1;MOVE 15 9 1;MOVE 16 30 1;MOVE 17 34 1;MOVE 19 12 1;MOVE 20 5 1;MOVE 22 32 1;MOVE 23 43 1;MOVE 24 10 1;MOVE 27 36 1;MOVE 28 3 1;SPAWN 6 12 26;SPAWN 7 13 27;SPAWN 22 7 16;SPAWN 31 10 24;SPAWN 35 16 34;SPAWN 17 34 35;
+frame 38 agent 0
+  summary: $1 spawned 6 units
+frame 39 agent 0
+  summary: $0 captured 2 triangles
+      $1 captured 5 triangles
+frame 40 agent 0
+  stderr: t11 tri=2/10 units=6/27 danger=33 targets=[(2, 21, 29), (21, 25, 29)] blocked=[]
+  stdout: SPAWN 4 0 21;SPAWN 25 0 21;MOVE 25 29 1;MOVE 0 8 1;MOVE 4 39 1
+frame 41 agent 1
+  stdout: MOVE 3 20 1;MOVE 5 1 1;MOVE 7 42 2;MOVE 9 5 1;MOVE 10 18 1;MOVE 12 11 1;MOVE 17 19 1;MOVE 18 16 1;MOVE 19 11 1;MOVE 22 4 1;MOVE 23 5 1;MOVE 30 22 1;MOVE 31 18 2;MOVE 32 4 1;MOVE 33 5 1;MOVE 34 16 1;MOVE 36 8 1;MOVE 37 26 1;MOVE 42 36 1;MOVE 43 23 1;SPAWN 6 23 43;SPAWN 7 22 42;SPAWN 30 16 22;SPAWN 24 20 28;
+frame 42 agent 0
+  summary: $0 spawned 2 units
+      $1 spawned 4 units
+frame 43 agent 0
+  summary: $0 captured 2 triangles
+      $1 captured 4 triangles
+frame 44 agent 0
+  stderr: t12 tri=2/10 units=8/31 danger=21 targets=[(4, 8, 39)] blocked=[0, 4, 21, 25]
+  stdout: SPAWN 25 21 29;SPAWN 21 2 29;MOVE 4 8 2;MOVE 21 2 1;MOVE 25 29 2;MOVE 2 7 1;MOVE 29 36 1
+frame 45 agent 1
+  stdout: MOVE 1 24 1;MOVE 4 8 2;MOVE 5 20 3;MOVE 6 23 2;MOVE 7 42 1;MOVE 8 39 1;MOVE 9 5 1;MOVE 11 25 1;MOVE 16 30 1;MOVE 18 13 3;MOVE 19 17 1;MOVE 20 1 1;MOVE 22 7 1;MOVE 23 33 1;MOVE 24 1 1;MOVE 26 37 1;MOVE 30 25 2;MOVE 31 10 1;MOVE 36 41 1;MOVE 42 32 2;SPAWN 36 8 41;SPAWN 34 16 30;
+frame 46 agent 0
+  summary: $0 spawned 2 units
+      $1 spawned 2 units
+frame 47 agent 0
+  summary: $1 captured 1 triangle
+frame 48 agent 0
+  stderr: t13 tri=0/9 units=10/33 danger=22 targets=[(4, 8, 39), (8, 36, 41)] blocked=[0, 2, 4, 21, 25, 29]
+  stdout: MOVE 21 8 2;MOVE 29 8 1;MOVE 8 36 2;MOVE 29 39 1;MOVE 25 39 1;MOVE 39 41 2;MOVE 2 32 1
+frame 49 agent 1
+  stdout: MOVE 1 31 2;MOVE 5 38 1;MOVE 7 22 1;MOVE 8 4 1;MOVE 10 24 1;MOVE 11 25 1;MOVE 13 18 2;MOVE 16 22 1;MOVE 17 23 1;MOVE 20 28 2;MOVE 23 6 2;MOVE 24 10 1;MOVE 25 0 2;MOVE 30 16 1;MOVE 32 4 2;MOVE 33 23 1;MOVE 36 41 1;MOVE 37 26 1;MOVE 39 8 1;MOVE 41 8 1;SPAWN 24 1 20;SPAWN 40 9 37;SPAWN 19 11 12;SPAWN 11 25 30;
+frame 50 agent 0
+  summary: $1 spawned 4 units
+frame 51 agent 0
+  summary: $1 captured 3 triangles
+frame 52 agent 0
+  stderr: t14 tri=0/8 units=10/37 danger=15 targets=[(4, 8, 39)] blocked=[0, 2, 4, 21, 25, 29]
+  stdout: MOVE 36 8 1;MOVE 39 8 1;MOVE 4 39 2;MOVE 29 39 1;MOVE 21 0 1;MOVE 36 27 1
+frame 53 agent 1
+  stdout: MOVE 0 25 1;MOVE 4 21 2;MOVE 6 26 2;MOVE 8 4 3;MOVE 10 31 1;MOVE 11 30 1;MOVE 13 10 1;MOVE 16 22 1;MOVE 19 11 1;MOVE 20 5 1;MOVE 22 42 2;MOVE 23 6 1;MOVE 24 20 2;MOVE 25 29 2;MOVE 26 12 1;MOVE 28 3 2;MOVE 31 1 1;MOVE 34 19 1;MOVE 35 34 1;MOVE 38 28 1;MOVE 41 8 1;MOVE 42 36 1;SPAWN 19 17 34;SPAWN 32 22 42;
+frame 54 agent 0
+  summary: $1 spawned 2 units
+frame 55 agent 0
+  summary: $1 surrounded 1 unit
+frame 56 agent 0
+  summary: $1 captured 4 triangles
+frame 57 agent 0
+  stderr: t15 tri=0/10 units=9/39 danger=34 targets=[(8, 36, 41), (7, 13, 27)] blocked=[]
+  stdout: MOVE 39 7 1;MOVE 39 8 2;MOVE 27 13 1;MOVE 8 27 1;MOVE 8 36 2;MOVE 8 41 1;MOVE 39 5 1
+frame 58 agent 1
+  stdout: MOVE 0 4 1;MOVE 1 5 1;MOVE 4 8 4;MOVE 6 12 1;MOVE 8 41 1;MOVE 10 13 1;MOVE 11 25 1;MOVE 12 26 1;MOVE 20 24 2;MOVE 21 2 2;MOVE 22 7 1;MOVE 23 43 1;MOVE 26 6 1;MOVE 29 21 2;MOVE 31 23 1;MOVE 34 19 1;MOVE 36 8 1;MOVE 40 9 1;MOVE 42 36 1;SPAWN 0 4 21;SPAWN 25 0 21;SPAWN 2 21 29;SPAWN 29 21 25;
+frame 59 agent 0
+  summary: $1 spawned 4 units
+frame 60 agent 0
+  stderr: t16 tri=0/6 units=9/43 danger=27 targets=[(4, 22, 32), (7, 22, 42), (22, 32, 42)] blocked=[]
+  stdout: MOVE 41 4 1;MOVE 8 4 1;MOVE 13 7 1;MOVE 36 7 1;MOVE 4 22 1;MOVE 4 32 1;MOVE 8 32 1;MOVE 36 42 2
+frame 61 agent 1
+  stdout: MOVE 0 25 1;MOVE 2 29 2;MOVE 4 8 1;MOVE 6 17 1;MOVE 7 16 1;MOVE 8 36 4;MOVE 13 7 1;MOVE 18 13 2;MOVE 19 30 2;MOVE 21 29 1;MOVE 23 6 1;MOVE 28 20 1;MOVE 29 39 1;MOVE 30 0 1;MOVE 31 35 1;MOVE 36 42 1;MOVE 41 8 1;MOVE 42 22 1;MOVE 43 33 1;SPAWN 0 25 30;SPAWN 10 18 31;
+frame 62 agent 0
+  summary: $1 spawned 2 units
+frame 63 agent 0
+  summary: $1 captured 2 triangles
+frame 64 agent 0
+  stderr: t17 tri=0/6 units=9/45 danger=16 targets=[(4, 22, 32), (7, 22, 42), (22, 32, 42)] blocked=[]
+  stdout: MOVE 8 4 1;MOVE 27 7 1;MOVE 4 22 1;MOVE 4 32 1
+frame 65 agent 1
+  stdout: MOVE 0 4 2;MOVE 2 29 1;MOVE 3 28 1;MOVE 5 23 2;MOVE 6 43 1;MOVE 7 16 1;MOVE 10 13 1;MOVE 12 26 1;MOVE 13 27 2;MOVE 16 18 1;MOVE 19 34 1;MOVE 20 24 1;MOVE 21 4 1;MOVE 22 32 1;MOVE 24 31 2;MOVE 25 30 4;MOVE 26 12 2;MOVE 29 21 3;MOVE 30 22 1;MOVE 32 22 1;MOVE 33 5 1;MOVE 35 18 1;MOVE 36 42 3;MOVE 39 8 1;MOVE 42 32 1;SPAWN 34 16 35;
+frame 66 agent 0
+  summary: $1 spawned 1 unit
+frame 67 agent 0
+  summary: $1 captured 1 triangle
+frame 68 agent 0
+  stderr: t18 tri=0/6 units=9/46 danger=20 targets=[(7, 22, 42)] blocked=[]
+  stdout: MOVE 7 22 1;MOVE 32 42 2;MOVE 4 25 1
+frame 69 agent 1
+  stdout: MOVE 3 28 1;MOVE 4 8 2;MOVE 5 23 1;MOVE 8 14 4;MOVE 12 6 1;MOVE 13 27 1;MOVE 16 18 1;MOVE 17 6 1;MOVE 18 10 2;MOVE 21 4 2;MOVE 22 32 1;MOVE 23 6 1;MOVE 24 1 1;MOVE 26 37 1;MOVE 27 13 1;MOVE 28 20 1;MOVE 29 2 1;MOVE 30 16 4;MOVE 31 17 1;MOVE 36 8 1;MOVE 42 7 3;MOVE 43 15 1;SPAWN 39 4 8;SPAWN 12 6 26;SPAWN 17 34 35;SPAWN 34 19 30;
+frame 70 agent 0
+  summary: $1 spawned 4 units
+frame 71 agent 0
+  summary: $1 captured 1 triangle
+frame 72 agent 0
+  stderr: t19 tri=0/3 units=9/50 danger=21 targets=[(7, 22, 42)] blocked=[]
+  stdout: MOVE 42 7 3;MOVE 0 25 1;MOVE 22 11 1
+frame 73 agent 1
+  stdout: MOVE 1 20 1;MOVE 2 21 1;MOVE 4 22 2;MOVE 7 27 2;MOVE 8 39 3;MOVE 9 38 1;MOVE 10 31 1;MOVE 13 7 1;MOVE 14 42 3;MOVE 15 43 1;MOVE 18 10 1;MOVE 20 24 1;MOVE 21 25 1;MOVE 22 7 1;MOVE 27 36 1;MOVE 28 38 1;MOVE 30 25 1;MOVE 31 35 1;MOVE 32 22 2;MOVE 34 30 3;MOVE 37 40 1;MOVE 39 4 1;
+frame 74 agent 0
+  stderr: t20 tri=0/3 units=9/50 danger=11 targets=[(7, 13, 27)] blocked=[]
+  stdout: MOVE 22 7 2;MOVE 25 7 1;MOVE 30 7 1;MOVE 7 13 1;MOVE 7 27 3;MOVE 42 27 1
+frame 75 agent 1
+  stdout: MOVE 10 31 2;MOVE 12 11 2;MOVE 16 7 3;MOVE 17 34 2;MOVE 20 3 1;MOVE 21 29 1;MOVE 22 30 4;MOVE 23 33 2;MOVE 24 28 1;MOVE 25 11 2;MOVE 27 13 3;MOVE 30 22 2;MOVE 31 10 1;MOVE 32 4 1;MOVE 35 18 1;MOVE 36 27 1;MOVE 39 8 2;MOVE 42 32 2;MOVE 43 15 1;
+frame 76 agent 0
+  stderr: t21 tri=0/3 units=9/50 danger=17 targets=[(16, 34, 35), (17, 19, 34), (17, 34, 35)] blocked=[]
+  stdout: MOVE 27 16 2;MOVE 16 17 1;MOVE 30 19 1;MOVE 7 34 3;MOVE 13 35 1;MOVE 27 41 1
+frame 77 agent 1
+  stdout: MOVE 3 20 1;MOVE 4 39 3;MOVE 8 4 2;MOVE 10 24 1;MOVE 11 25 3;MOVE 13 10 3;MOVE 14 8 1;MOVE 15 43 1;MOVE 16 35 1;MOVE 18 31 1;MOVE 22 16 2;MOVE 28 3 1;MOVE 29 21 1;MOVE 30 0 5;MOVE 31 24 1;MOVE 32 22 2;MOVE 33 5 1;MOVE 34 16 1;MOVE 39 4 1;MOVE 40 9 1;MOVE 42 22 1;SPAWN 4 22 32;SPAWN 19 11 30;
+frame 78 agent 0
+  summary: $1 spawned 2 units
+frame 79 agent 0
+  summary: $1 captured 3 triangles
+frame 80 agent 0
+  stderr: t22 tri=0/4 units=9/52 danger=11 targets=[(17, 19, 34), (17, 34, 35), (19, 30, 34)] blocked=[]
+  stdout: MOVE 34 17 1;MOVE 16 19 1;MOVE 7 30 1;MOVE 7 34 1;MOVE 16 34 1;MOVE 16 35 1;MOVE 18 35 1;MOVE 36 8 1
+frame 81 agent 1
+  stdout: MOVE 0 25 4;MOVE 3 28 1;MOVE 4 21 3;MOVE 5 23 1;MOVE 6 12 2;MOVE 7 13 5;MOVE 8 39 1;MOVE 9 40 1;MOVE 10 24 2;MOVE 11 19 1;MOVE 16 7 3;MOVE 19 17 1;MOVE 20 24 1;MOVE 22 42 2;MOVE 24 1 2;MOVE 25 11 3;MOVE 27 13 1;MOVE 33 43 1;MOVE 35 34 1;MOVE 39 8 2;MOVE 43 37 1;SPAWN 20 1 24;
+frame 82 agent 0
+  summary: $1 spawned 1 unit
+frame 83 agent 0
+  stderr: t23 tri=0/3 units=9/53 danger=13 targets=[(17, 34, 35), (17, 19, 34), (16, 34, 35)] blocked=[]
+  stdout: MOVE 8 16 1;MOVE 35 17 1;MOVE 30 19 1;MOVE 16 34 2
+frame 84 agent 1
+  stdout: MOVE 0 21 1;MOVE 4 22 1;MOVE 6 26 1;MOVE 7 16 3;MOVE 12 26 1;MOVE 13 18 5;MOVE 19 17 1;MOVE 21 29 3;MOVE 22 30 1;MOVE 23 31 1;MOVE 24 10 3;MOVE 25 30 4;MOVE 28 20 1;MOVE 31 1 1;MOVE 37 9 1;MOVE 38 5 2;MOVE 39 8 1;MOVE 40 37 1;MOVE 42 7 1;MOVE 43 33 1;SPAWN 0 21 25;SPAWN 5 1 20;
+frame 85 agent 0
+  summary: $1 spawned 2 units
+frame 86 agent 0
+  stderr: t24 tri=0/1 units=9/55 danger=6 targets=[(17, 19, 34), (17, 34, 35)] blocked=[]
+  stdout: MOVE 19 17 1;MOVE 4 0 1
+frame 87 agent 1
+  stdout: MOVE 0 21 1;MOVE 5 38 2;MOVE 7 13 1;MOVE 8 41 2;MOVE 9 5 1;MOVE 10 24 3;MOVE 11 25 2;MOVE 13 10 1;MOVE 16 18 2;MOVE 17 34 1;MOVE 18 35 5;MOVE 20 28 2;MOVE 21 0 2;MOVE 22 16 1;MOVE 29 2 3;MOVE 30 19 4;MOVE 31 23 1;MOVE 33 43 1;MOVE 34 17 2;MOVE 37 40 1;MOVE 39 4 1;MOVE 42 36 1;
+frame 88 agent 0
+  summary: $1 surrounded 1 unit
+frame 89 agent 0
+  summary: $1 captured 1 triangle
+frame 90 agent 0
+  stderr: t25 tri=0/2 units=8/55 danger=18 targets=[(6, 17, 23)] blocked=[]
+  stdout: MOVE 17 6 1;MOVE 34 17 3;MOVE 35 17 1;MOVE 17 23 2;MOVE 19 12 1
+frame 91 agent 1
+  stdout: MOVE 0 21 1;MOVE 1 5 2;MOVE 2 21 2;MOVE 4 22 1;MOVE 5 23 2;MOVE 7 27 1;MOVE 10 31 1;MOVE 12 19 1;MOVE 13 7 1;MOVE 16 34 1;MOVE 17 34 3;MOVE 18 35 2;MOVE 19 30 3;MOVE 21 4 1;MOVE 23 31 1;MOVE 24 20 2;MOVE 25 29 1;MOVE 26 6 1;MOVE 28 20 2;MOVE 30 11 1;MOVE 31 35 1;MOVE 34 35 1;MOVE 35 18 5;MOVE 36 42 1;MOVE 38 9 1;MOVE 40 9 1;
+frame 92 agent 0
+  summary: $1 captured 1 triangle
+frame 93 agent 0
+  stderr: t26 tri=0/3 units=8/55 danger=23 targets=[(6, 17, 23), (6, 23, 43)] blocked=[]
+  stdout: MOVE 12 6 1;MOVE 17 23 3;MOVE 23 43 2
+frame 94 agent 1
+  stdout: MOVE 0 4 1;MOVE 1 24 1;MOVE 4 32 1;MOVE 5 23 2;MOVE 6 43 1;MOVE 7 27 1;MOVE 8 41 1;MOVE 9 5 2;MOVE 10 31 1;MOVE 11 25 1;MOVE 16 22 1;MOVE 18 35 5;MOVE 19 12 2;MOVE 20 1 3;MOVE 21 29 2;MOVE 22 4 1;MOVE 24 1 1;MOVE 25 11 1;MOVE 26 6 1;MOVE 27 7 1;MOVE 29 25 1;MOVE 31 35 1;MOVE 34 19 3;MOVE 35 18 3;MOVE 38 28 1;MOVE 42 14 1;MOVE 43 6 1;
+frame 95 agent 0
+  stderr: t27 tri=0/3 units=8/55 danger=8 targets=[(6, 12, 26)] blocked=[]
+  stdout: MOVE 23 6 3;MOVE 6 12 2;MOVE 43 12 1;MOVE 43 26 1;MOVE 17 19 1
+frame 96 agent 1
+  stdout: MOVE 1 24 4;MOVE 2 29 1;MOVE 4 21 1;MOVE 5 33 1;MOVE 6 26 1;MOVE 7 22 1;MOVE 11 25 1;MOVE 12 6 2;MOVE 14 8 1;MOVE 18 16 3;MOVE 20 28 1;MOVE 21 4 1;MOVE 22 4 1;MOVE 23 43 4;MOVE 25 0 2;MOVE 27 13 1;MOVE 28 38 1;MOVE 29 25 1;MOVE 30 34 3;MOVE 32 4 1;MOVE 34 30 1;MOVE 35 17 6;MOVE 41 36 2;MOVE 43 33 1;SPAWN 42 22 32;
+frame 97 agent 0
+  summary: $1 spawned 1 unit
+frame 98 agent 0
+  stderr: t28 tri=0/2 units=8/56 danger=11 targets=[(6, 12, 26)] blocked=[]
+  stdout: MOVE 12 26 1;MOVE 6 26 1;MOVE 19 11 1
+frame 99 agent 1
+  stdout: MOVE 4 8 4;MOVE 5 23 1;MOVE 13 27 1;MOVE 16 18 2;MOVE 17 35 5;MOVE 19 12 2;MOVE 21 0 1;MOVE 22 7 1;MOVE 24 28 4;MOVE 25 11 2;MOVE 26 37 1;MOVE 28 24 1;MOVE 29 2 1;MOVE 30 22 1;MOVE 31 35 2;MOVE 33 43 1;MOVE 34 30 2;MOVE 35 16 1;MOVE 38 9 1;MOVE 41 36 1;MOVE 42 32 1;MOVE 43 6 3;
+frame 100 agent 0
+  summary: $1 surrounded 2 units
+frame 101 agent 0
+  summary: $1 captured 2 triangles
+frame 102 agent 0
+  stderr: t29 tri=0/4 units=6/56 danger=23 targets=[(21, 25, 29), (2, 21, 29)] blocked=[]
+  stdout: MOVE 11 2 1;MOVE 12 2 1;MOVE 6 21 1;MOVE 6 25 1;MOVE 6 29 2
+frame 103 agent 1
+  stdout: MOVE 0 4 2;MOVE 2 21 1;MOVE 6 26 5;MOVE 7 22 1;MOVE 8 41 4;MOVE 9 15 1;MOVE 11 12 3;MOVE 12 11 1;MOVE 16 30 2;MOVE 17 19 1;MOVE 18 13 1;MOVE 19 17 1;MOVE 23 43 1;MOVE 24 1 1;MOVE 27 13 1;MOVE 28 20 3;MOVE 30 16 2;MOVE 32 42 1;MOVE 33 5 1;MOVE 35 31 7;MOVE 36 8 3;MOVE 37 26 1;MOVE 43 37 2;
+frame 104 agent 0
+  summary: $1 captured 1 triangle
+frame 105 agent 0
+  stderr: t30 tri=0/5 units=6/56 danger=21 targets=[(21, 25, 29), (2, 21, 29)] blocked=[]
+  stdout: MOVE 25 2 1;MOVE 11 21 1;MOVE 12 21 1;MOVE 12 25 1;MOVE 12 29 2
+frame 106 agent 1
+  stdout: MOVE 0 25 1;MOVE 1 5 1;MOVE 4 8 2;MOVE 5 1 1;MOVE 6 43 1;MOVE 8 39 3;MOVE 11 19 1;MOVE 12 11 4;MOVE 15 43 1;MOVE 16 7 1;MOVE 17 23 1;MOVE 18 31 1;MOVE 19 17 1;MOVE 20 3 3;MOVE 21 25 1;MOVE 22 32 1;MOVE 24 1 1;MOVE 29 21 1;MOVE 30 0 2;MOVE 31 1 6;MOVE 34 30 1;MOVE 37 40 2;MOVE 41 36 3;MOVE 42 36 1;MOVE 43 15 1;SPAWN 20 1 5;SPAWN 6 23 43;
+frame 107 agent 0
+  summary: $1 spawned 2 units
+frame 108 agent 0
+  stderr: t31 tri=0/3 units=6/58 danger=6 targets=[(21, 25, 29)] blocked=[]
+  stdout: MOVE 11 21 1;MOVE 11 25 3;MOVE 25 29 1
+frame 109 agent 1
+  stdout: MOVE 1 20 7;MOVE 3 28 3;MOVE 5 33 1;MOVE 6 12 1;MOVE 7 22 1;MOVE 8 36 2;MOVE 11 25 4;MOVE 13 18 2;MOVE 15 9 1;MOVE 16 18 1;MOVE 17 6 1;MOVE 19 11 1;MOVE 20 28 1;MOVE 21 2 1;MOVE 22 30 1;MOVE 23 43 1;MOVE 28 3 1;MOVE 30 34 1;MOVE 31 10 2;MOVE 36 42 4;MOVE 39 29 2;MOVE 40 37 1;MOVE 41 36 1;MOVE 43 33 1;SPAWN 16 18 35;
+frame 110 agent 0
+  summary: $1 spawned 1 unit
+frame 111 agent 0
+  stderr: t32 tri=0/2 units=6/59 danger=11 targets=[(0, 4, 21)] blocked=[]
+  stdout: MOVE 25 0 3;MOVE 21 4 1;MOVE 29 21 1;MOVE 25 11 1
+frame 112 agent 1
+  stdout: MOVE 0 4 1;MOVE 1 31 1;MOVE 3 28 1;MOVE 6 23 1;MOVE 8 4 1;MOVE 9 37 1;MOVE 10 18 2;MOVE 11 19 1;MOVE 16 35 1;MOVE 18 16 3;MOVE 22 30 1;MOVE 26 6 6;MOVE 29 25 1;MOVE 30 34 1;MOVE 32 22 1;MOVE 33 5 2;MOVE 34 35 1;MOVE 36 8 2;MOVE 39 29 1;MOVE 42 14 3;MOVE 43 15 2;SPAWN 7 13 27;
+frame 113 agent 0
+  summary: $1 spawned 1 unit
+frame 114 agent 0
+  summary: $1 surrounded 1 unit
+frame 115 agent 0
+  summary: $1 captured 2 triangles
+frame 116 agent 0
+  stderr: t33 tri=0/3 units=5/60 danger=10 targets=[(11, 19, 30)] blocked=[]
+  stdout: MOVE 21 11 1;MOVE 0 19 2;MOVE 4 30 1;MOVE 0 30 1
+frame 117 agent 1
+  stdout: MOVE 0 4 1;MOVE 4 22 2;MOVE 5 38 2;MOVE 6 17 6;MOVE 7 27 1;MOVE 8 39 1;MOVE 12 6 1;MOVE 14 8 3;MOVE 15 9 2;MOVE 16 22 2;MOVE 18 10 2;MOVE 20 28 6;MOVE 22 7 1;MOVE 23 43 1;MOVE 25 0 6;MOVE 30 25 1;MOVE 31 35 1;MOVE 35 16 1;MOVE 36 27 1;MOVE 37 26 2;MOVE 42 36 1;SPAWN 35 17 31;
+frame 118 agent 0
+  summary: $1 spawned 1 unit
+frame 119 agent 0
+  stderr: t34 tri=0/2 units=5/61 danger=6 targets=[(11, 19, 30), (11, 12, 19)] blocked=[]
+  stdout: MOVE 25 11 1;MOVE 30 12 1;MOVE 30 19 2;MOVE 0 30 1
+frame 120 agent 1
+  stdout: MOVE 0 25 5;MOVE 2 21 1;MOVE 4 39 1;MOVE 6 43 1;MOVE 7 42 1;MOVE 8 4 4;MOVE 9 5 2;MOVE 10 13 1;MOVE 16 22 2;MOVE 17 31 5;MOVE 19 17 1;MOVE 20 24 1;MOVE 25 11 1;MOVE 26 12 2;MOVE 27 13 1;MOVE 28 20 11;MOVE 29 2 1;MOVE 34 30 1;MOVE 35 34 2;MOVE 36 41 1;MOVE 39 4 1;MOVE 43 23 1;SPAWN 40 9 37;SPAWN 23 17 31;
+frame 121 agent 0
+  summary: $1 spawned 2 units
+frame 122 agent 0
+  summary: $1 captured 2 triangles
+frame 123 agent 0
+  stderr: t35 tri=0/2 units=5/63 danger=9 targets=[(11, 19, 30)] blocked=[]
+  stdout: MOVE 19 30 1
+frame 124 agent 1
+  stdout: MOVE 0 30 1;MOVE 2 21 1;MOVE 4 0 5;MOVE 5 1 2;MOVE 10 13 1;MOVE 11 12 1;MOVE 12 19 2;MOVE 17 19 1;MOVE 20 5 10;MOVE 21 4 1;MOVE 22 30 5;MOVE 23 33 2;MOVE 24 20 1;MOVE 25 29 5;MOVE 27 36 1;MOVE 29 39 1;MOVE 30 22 1;MOVE 31 10 4;MOVE 34 16 1;MOVE 38 28 1;MOVE 39 29 1;MOVE 40 37 2;MOVE 42 7 1;MOVE 43 37 1;SPAWN 5 23 33;
+frame 125 agent 0
+  summary: $1 spawned 1 unit
+frame 126 agent 0
+  summary: $1 surrounded 2 units
+frame 127 agent 0
+  stderr: t36 tri=0/1 units=3/64 danger=8 targets=[(6, 23, 43)] blocked=[]
+  stdout: MOVE 30 6 1;MOVE 30 23 1;MOVE 19 43 1
+frame 128 agent 1
+  stdout: MOVE 0 30 5;MOVE 4 8 1;MOVE 5 20 11;MOVE 7 27 1;MOVE 10 24 3;MOVE 12 26 1;MOVE 13 18 2;MOVE 16 34 1;MOVE 17 6 1;MOVE 19 17 2;MOVE 20 24 1;MOVE 22 4 2;MOVE 25 11 1;MOVE 29 21 5;MOVE 30 11 6;MOVE 31 10 1;MOVE 33 23 2;MOVE 34 16 1;MOVE 35 18 1;MOVE 36 27 1;MOVE 37 43 2;
+frame 129 agent 0
+  summary: $1 captured 1 triangle
+frame 130 agent 0
+  stderr: t37 tri=0/2 units=3/64 danger=14 targets=[(7, 22, 42)] blocked=[]
+  stdout: MOVE 11 7 1;MOVE 12 22 1;MOVE 19 42 1
+frame 131 agent 1
+  stdout: MOVE 1 20 1;MOVE 4 22 1;MOVE 6 12 1;MOVE 8 4 1;MOVE 11 25 6;MOVE 13 10 1;MOVE 17 35 2;MOVE 19 30 1;MOVE 20 3 11;MOVE 21 29 6;MOVE 23 6 1;MOVE 24 31 4;MOVE 26 12 1;MOVE 27 7 1;MOVE 28 38 1;MOVE 29 2 1;MOVE 34 17 1;MOVE 37 26 1;MOVE 39 8 1;MOVE 41 8 1;MOVE 43 37 1;
+frame 132 agent 0
+  stderr: t38 tri=0/2 units=3/64 danger=13 targets=[(7, 22, 42)] blocked=[]
+  stdout: MOVE 30 7 1;MOVE 11 22 1;MOVE 30 22 1
+frame 133 agent 1
+  stdout: MOVE 1 5 1;MOVE 2 21 1;MOVE 4 0 1;MOVE 6 12 1;MOVE 7 42 1;MOVE 8 41 2;MOVE 10 13 2;MOVE 12 6 2;MOVE 17 31 1;MOVE 20 5 1;MOVE 22 30 1;MOVE 23 31 1;MOVE 26 12 1;MOVE 27 7 1;MOVE 29 2 6;MOVE 30 22 6;MOVE 31 23 4;MOVE 35 17 2;MOVE 38 28 2;
+frame 134 agent 0
+  summary: $1 captured 2 triangles
+frame 135 agent 0
+  stderr: t39 tri=0/4 units=3/64 danger=24 targets=[(16, 34, 35)] blocked=[]
+  stdout: MOVE 22 16 1;MOVE 30 34 1
+frame 136 agent 1
+  stdout: MOVE 0 30 1;MOVE 3 28 10;MOVE 4 39 1;MOVE 5 9 2;MOVE 6 23 2;MOVE 7 16 1;MOVE 10 24 1;MOVE 11 19 1;MOVE 13 27 2;MOVE 16 22 1;MOVE 18 13 3;MOVE 20 5 1;MOVE 21 4 1;MOVE 22 42 6;MOVE 23 5 3;MOVE 25 11 6;MOVE 28 24 2;MOVE 30 34 1;MOVE 31 35 2;MOVE 37 9 1;MOVE 42 14 1;MOVE 43 37 1;SPAWN 22 7 42;
+frame 137 agent 0
+  summary: $1 spawned 1 unit
+frame 138 agent 0
+  stderr: t40 tri=0/3 units=3/65 danger=6 targets=[(10, 18, 31)] blocked=[]
+  stdout: MOVE 16 10 1;MOVE 16 18 1;MOVE 34 31 1
+frame 139 agent 1
+  stdout: MOVE 2 21 5;MOVE 4 0 1;MOVE 5 1 3;MOVE 9 40 2;MOVE 11 25 5;MOVE 12 6 2;MOVE 13 18 2;MOVE 16 18 1;MOVE 17 31 2;MOVE 19 11 1;MOVE 22 30 2;MOVE 23 5 2;MOVE 24 20 3;MOVE 28 24 9;MOVE 30 25 1;MOVE 34 17 1;MOVE 37 40 1;MOVE 39 29 1;MOVE 41 36 1;MOVE 42 7 5;
+frame 140 agent 0
+  summary: $1 captured 3 triangles
+frame 141 agent 0
+  stderr: t41 tri=0/6 units=3/65 danger=23 targets=[(4, 22, 32)] blocked=[]
+  stdout: MOVE 18 4 1;MOVE 17 22 1;MOVE 18 32 1
+frame 142 agent 1
+  stdout: MOVE 0 25 1;MOVE 1 24 3;MOVE 2 21 1;MOVE 3 20 1;MOVE 5 1 3;MOVE 6 23 1;MOVE 7 42 4;MOVE 9 15 1;MOVE 11 12 1;MOVE 13 27 1;MOVE 14 8 1;MOVE 17 19 1;MOVE 18 16 2;MOVE 20 5 3;MOVE 21 4 4;MOVE 23 17 1;MOVE 24 10 8;MOVE 25 29 5;MOVE 27 7 2;MOVE 29 25 1;MOVE 30 11 1;MOVE 31 24 1;MOVE 35 34 1;MOVE 40 9 2;MOVE 42 7 1;SPAWN 32 22 42;
+frame 143 agent 0
+  summary: $1 spawned 1 unit
+frame 144 agent 0
+  summary: $1 surrounded 1 unit
+frame 145 agent 0
+  summary: $1 captured 1 triangle
+frame 146 agent 0
+  stderr: t42 tri=0/6 units=2/66 danger=30 targets=[(4, 22, 32)] blocked=[]
+  stdout: MOVE 16 4 1;MOVE 16 22 1
+frame 147 agent 1
+  stdout: MOVE 1 5 2;MOVE 4 32 3;MOVE 5 38 3;MOVE 7 42 4;MOVE 8 36 1;MOVE 9 15 2;MOVE 10 13 8;MOVE 11 19 1;MOVE 12 26 1;MOVE 15 43 1;MOVE 16 18 1;MOVE 17 6 1;MOVE 18 10 1;MOVE 19 17 1;MOVE 20 28 1;MOVE 21 4 2;MOVE 24 20 5;MOVE 25 11 2;MOVE 28 3 1;MOVE 29 25 5;MOVE 30 19 1;MOVE 31 18 1;MOVE 32 22 1;MOVE 34 30 1;MOVE 35 31 1;MOVE 36 27 1;MOVE 40 37 1;MOVE 41 36 1;MOVE 42 36 4;SPAWN 21 0 25;SPAWN 31 1 24;SPAWN 8 4 39;
+frame 148 agent 0
+  summary: $1 spawned 3 units
+frame 149 agent 0
+  stderr: t43 tri=0/3 units=2/69 danger=24 targets=[(4, 22, 32)] blocked=[]
+  stdout: WAIT
+frame 150 agent 1
+  stdout: MOVE 1 31 1;MOVE 4 21 2;MOVE 6 17 2;MOVE 10 18 1;MOVE 13 7 7;MOVE 15 9 2;MOVE 16 30 1;MOVE 17 6 1;MOVE 18 35 2;MOVE 19 17 1;MOVE 20 3 5;MOVE 21 25 1;MOVE 22 16 1;MOVE 23 31 1;MOVE 25 30 5;MOVE 27 36 1;MOVE 28 24 1;MOVE 30 0 1;MOVE 31 24 1;MOVE 37 43 1;MOVE 42 7 3;MOVE 43 15 1;
+frame 151 agent 0
+  summary: $1 surrounded 2 units
+frame 152 agent 0
+  summary: $1 captured 1 triangle
+frame 153 agent 1
+  summary: $0: no units or triangles left
+  stdout: MOVE 0 21 1;MOVE 4 32 1;MOVE 7 13 9;MOVE 8 14 1;MOVE 9 40 2;MOVE 11 12 3;MOVE 13 18 1;MOVE 16 30 1;MOVE 17 19 2;MOVE 18 13 1;MOVE 19 11 1;MOVE 21 0 1;MOVE 24 20 2;MOVE 25 21 1;MOVE 26 6 1;MOVE 27 36 1;MOVE 30 0 5;MOVE 31 10 3;MOVE 32 22 3;MOVE 35 34 2;MOVE 36 41 6;MOVE 38 28 2;MOVE 42 14 1;MOVE 43 37 1;
+result
+  scores: 0=-1 1=187
+  ranking (agent indexes, winner first): 1 0
+  tooltips: frame 153: $0 no units or triangles left!
