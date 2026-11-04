@@ -14,6 +14,7 @@ ATTACK_MIN_KILL = 3   # attaque offensive : au moins 3 unites ennemies tuees (l'
 DEFEND_MIN_KILL = 2   # riposte : au moins 2 unites ennemies sur un coin conteste
 BACKUP_MIN = 2        # troupe derriere : unites libres voisines de la cible, qui occupent la maison apres
 MAX_ATTACKS = 1       # une seule attaque par tour
+RESERVE_FRAC = 0.25   # part des triangles qu'on garde sans SPAWN (bloque la victoire adverse a 80 %)
 GUARD_RADIUS = 3      # garde un triangle a nous seulement si un ennemi est a cette distance (en maisons)
 DANGER_PEN = 3        # cout ajoute a une cible par coin situe en zone de danger
 turn = 0
@@ -152,6 +153,8 @@ while True:
         else:
             n_spawn = (len(mine) + 1) // 2         # ensuite : la moitie spawne, l'autre rapporte des points
         # on spawne en priorite avec les triangles menaces (de toute facon difficiles a garder)
+        reserve = int(RESERVE_FRAC * len(tris) + 0.999)
+        n_spawn = min(n_spawn, max(0, len(mine) - reserve))
         spawn_set = sorted(mine, key=lambda t: -threat_of(t[0]))[:n_spawn]
     for corners, _, _, _ in spawn_set:
         # coin le plus menace ; a egalite, le plus proche de la frontiere (voisines pas a nous)
