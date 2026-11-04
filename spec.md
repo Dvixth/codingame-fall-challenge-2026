@@ -104,3 +104,10 @@ Regles proposees :
 - Ecart actuel vs top: ils ont 3 triangles possedes a chaque tour et font 3 SPAWN par tour (unites 20 au tour 10 contre 8 pour nous). Nous n'en avons que 0 a 1. Ils recapturent un triangle apres SPAWN en un tour grace a la regle voisines; nous mettons 2 a 4 tours.
 - A faire: G2 (compter un coin comme acquis si toutes ses voisines sont a nous), puis revoir le SPAWN de tous les triangles a la fois, puis defense contre ATTACK (tour 14+).
 - Outils: analyze_open.py (temps de capture de depart d'un log), logs bot avec tri=moi/eux et units=moi/eux par tour.
+
+## 11. Journal 2026-11-04 (soiree) - mesures sur la vraie ladder
+- Le rang affiche est tres bruite (meme code v9 : 340e puis 604e). On compare donc les TAUX DE VICTOIRE sur >= 60 parties reelles.
+- v9 (soumission 41629435) : 18/31 = 58 % ; resoumise (41637471) : 38/61 = 62 %.
+- v9 + reserve 25 % de triangles sans SPAWN (41629625) : 29/100 = 29 % -> mauvais, abandonne.
+- Le simulateur local (sim/arena.py) et le bot C# de recherche (sim/search) NE PREDISENT PAS la ladder : ne servent qu'a detecter des bugs.
+- Test en cours : v9 avec SPAWN_ALL_UNTIL = 200 (bot-spawnall.py), pour aller dans le sens inverse de la reserve.
