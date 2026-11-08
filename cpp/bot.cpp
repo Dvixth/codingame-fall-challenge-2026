@@ -165,7 +165,10 @@ static void step(St& s, const Act& a0, const Act& a1) {
 
 // ---------- Politique v9 (portee de bot.py) : deroules deterministes et coup de base ----------
 #include <bitset>
-static const int SPAWN_ALL_UNTIL = 40, SPAWN_UNTIL = 120, ATTACK_MIN_KILL = 3, DEFEND_MIN_KILL = 2;
+struct Style { int spawnAll, spawnUntil, atkMin, defMin; };
+static const int NSTY_MAX = 3;
+// 0 : style v9 (aussi le notre) ; 1 : spawne partout toute la partie, n'attaque jamais ; 2 : attaquant
+static const Style STY[NSTY_MAX] = {{40, 120, 3, 2}, {1000, 1000, 99, 99}, {60, 120, 2, 1}};
 static const int BACKUP_MIN = 2, GUARD_RADIUS = 3, DANGER_PEN = 3;
 typedef bitset<MAXT> Mask;
 
@@ -224,7 +227,7 @@ static bool cornerLess(int a, int b) {   // ordre lexicographique des coins (com
 }
 
 // Coup du joueur p (0 = moi, 1 = adversaire) selon la logique de bot.py. prev = triangles vises au tour precedent.
-static void policy(const St& s, int p, int turn, Mask& prev, Act& act) {
+static void policy(const St& s, int p, int turn, Mask& prev, Act& act, const Style& sty = STY[0]) {
     act.clear();
     int q = 1 - p;
     int my[MAXN], op[MAXN], own[MAXN], fr[MAXN];
@@ -245,8 +248,8 @@ static void policy(const St& s, int p, int turn, Mask& prev, Act& act) {
     vector<int> mine;
     for (int t = 0; t < T; t++) if (rel[t] == 0) mine.push_back(t);
     bool spawned[MAXT] = {false};
-    if (turn <= SPAWN_UNTIL && !mine.empty()) {
-        int ns = turn <= SPAWN_ALL_UNTIL ? (int)mine.size() : ((int)mine.size() + 1) / 2;
+    if (turn <= sty.spawnUntil && !mine.empty()) {
+        int ns = turn <= sty.spawnAll ? (int)mine.size() : ((int)mine.size() + 1) / 2;
         vector<int> order = mine;
         stable_sort(order.begin(), order.end(), [&](int a, int b) { return threat(a) > threat(b); });
         for (int i = 0; i < ns; i++) {
@@ -405,7 +408,7 @@ static void policy(const St& s, int p, int turn, Mask& prev, Act& act) {
         if (spawned[t]) continue;
         for (int k = 0; k < 3; k++) {
             int c = tc[t][k];
-            if (op[c] >= DEFEND_MIN_KILL && op[c] >= my[c]) {
+            if (op[c] >= sty.defMin && op[c] >= my[c]) {
                 vector<int> ps = payers(c);
                 stable_sort(ps.begin(), ps.end(), [&](int a, int b) { return (a == t) < (b == t); });
                 if (!ps.empty() && tryAttack(ps[0], c)) break;
@@ -419,7 +422,7 @@ static void policy(const St& s, int p, int turn, Mask& prev, Act& act) {
         for (int h = 0; h < N; h++) if (wanted[h]) w.push_back(h);
         stable_sort(w.begin(), w.end(), [&](int a, int b) { return op[a] > op[b]; });
         for (int h : w) {
-            if (op[h] < ATTACK_MIN_KILL || own[h] == 0) continue;
+            if (op[h] < sty.atkMin || own[h] == 0) continue;
             vector<int> ps = payers(h);
             if (!ps.empty() && tryAttack(ps[0], h)) break;
         }
@@ -520,19 +523,25 @@ static double eval(St& s) {
 }
 
 static St root, work;
-static Act myA, opA, gA, gB;
-static Mask prevMineRoot, prevOppRoot;
+static Act myA, opAs[NSTY_MAX], gA, gB;
+static Mask prevMineRoot, prevOppRoot[NSTY_MAX];
+static int NSTY = 1;
+static int SYSTEMATIC = 0;
+static double MINSLACK = 0.0;        // un coup ne doit etre moins bon que le coup de base contre aucun style
 
-static double evaluate(const Act& cand, const Act& opFirst) {
-    work.copyFrom(root);
-    step(work, cand, opFirst);
-    Mask pm = prevMineRoot, po = prevOppRoot;
-    for (int h = 1; h < HORIZON; h++) {
-        policy(work, 0, turnNo + h, pm, gA);
-        policy(work, 1, turnNo + h, po, gB);
-        step(work, gA, gB);
+// valeur du coup cand contre chaque style d'adversaire (bornee pour que les victoires/defaites ne dominent pas la moyenne)
+static void evaluateAll(const Act& cand, double* out) {
+    for (int k = 0; k < NSTY; k++) {
+        work.copyFrom(root);
+        step(work, cand, opAs[k]);
+        Mask pm = prevMineRoot, po = prevOppRoot[k];
+        for (int h = 1; h < HORIZON; h++) {
+            policy(work, 0, turnNo + h, pm, gA);
+            policy(work, 1, turnNo + h, po, gB, STY[k]);
+            step(work, gA, gB);
+        }
+        out[k] = max(-200.0, min(200.0, eval(work)));
     }
-    return eval(work);
 }
 
 // ---------- Mutations du premier coup ----------
@@ -613,7 +622,9 @@ int main() {
     envD("SB_WSCORE", W_SCORE); envD("SB_WTRI", W_TRI); envD("SB_WNODE", W_NODE);
     envD("SB_WUE", W_UNIT_EARLY); envD("SB_WUL", W_UNIT_LATE);
     { double h = HORIZON; envD("SB_HORIZON", h); HORIZON = (int)h; }
-    envD("SB_MARGIN", MARGIN);
+    envD("SB_MARGIN", MARGIN); envD("SB_SLACK", MINSLACK);
+    { double h = SYSTEMATIC; envD("SB_SYS", h); SYSTEMATIC = (int)h; }
+    { double h = NSTY; envD("SB_NSTY", h); NSTY = max(1, min(NSTY_MAX, (int)h)); }
     { double h = UNIT_DECAY_TURN; envD("SB_DECAY", h); UNIT_DECAY_TURN = (int)h; }
 
     string line;
@@ -670,24 +681,66 @@ int main() {
             tnear[t] = v;
         }
 
-        // coup de depart : politique v9 pour les deux camps ; recherche locale autour du coup v9
-        Mask pm, po;
-        pm.reset(); po.reset();
-        policy(root, 1, turnNo, po, opA);
+        // coup de depart : politique v9 ; l'adversaire est simule avec plusieurs styles
+        Mask pm;
+        pm.reset();
+        for (int k = 0; k < NSTY; k++) { prevOppRoot[k].reset(); policy(root, 1, turnNo, prevOppRoot[k], opAs[k], STY[k]); }
         policy(root, 0, turnNo, pm, myA);
-        prevMineRoot = pm; prevOppRoot = po;
+        prevMineRoot = pm;
         Act best; best.copyFrom(myA);
-        double bestV = evaluate(best, opA);
+        double bestV[NSTY_MAX], v[NSTY_MAX];
+        evaluateAll(best, bestV);
         Act cand;
         double budget = turnNo == 1 ? FIRST_BUDGET_MS : BUDGET_MS;
         int iters = 0;
+        if (SYSTEMATIC) {
+            // passe systematique : bascule de chaque SPAWN et chaque ATTAQUE possible, on garde la meilleure variante
+            Act bestVar; double bestVarV[NSTY_MAX]; bool found = false; double bestGain = MARGIN;
+            auto tryVariant = [&](const Act& var) {
+                evaluateAll(var, v);
+                double gain = 0, worst = 1e18;
+                for (int k = 0; k < NSTY; k++) { gain += v[k] - bestV[k]; worst = min(worst, v[k] - bestV[k]); }
+                gain /= NSTY;
+                if (gain > bestGain && worst >= -MINSLACK) { bestGain = gain; bestVar.copyFrom(var); for (int k = 0; k < NSTY; k++) bestVarV[k] = v[k]; found = true; }
+            };
+            for (int t = 0; t < T; t++) {
+                if (root.own[t] != 0) continue;
+                cand.copyFrom(best);
+                int idx = indexOf(cand.st, t);
+                if (idx >= 0) { cand.st.erase(cand.st.begin() + idx); cand.sc.erase(cand.sc.begin() + idx); }
+                else {
+                    int spot = tc[t][0], bs = -1;
+                    for (int k = 0; k < 3; k++) {
+                        int c = tc[t][k], sc2 = root.u[1][c] * 2;
+                        for (int n : adj[c]) sc2 += root.u[1][n];
+                        if (sc2 > bs) { bs = sc2; spot = c; }
+                    }
+                    cand.st.push_back(t); cand.sc.push_back(spot);
+                }
+                tryVariant(cand);
+                if (root.u[0][tc[t][0]] >= 1 && root.u[0][tc[t][1]] >= 1 && root.u[0][tc[t][2]] >= 1) {
+                    for (int g : tnear[t]) {
+                        if (root.u[1][g] < 1) continue;
+                        cand.copyFrom(best);
+                        cand.at = t; cand.atg = g;
+                        int j = indexOf(cand.st, t);
+                        if (j >= 0) { cand.st.erase(cand.st.begin() + j); cand.sc.erase(cand.sc.begin() + j); }
+                        tryVariant(cand);
+                    }
+                }
+            }
+            if (found) { best.copyFrom(bestVar); for (int k = 0; k < NSTY; k++) bestV[k] = bestVarV[k]; }
+        }
         while (chrono::duration<double, milli>(chrono::steady_clock::now() - t0).count() < budget) {
             cand.copyFrom(best);
             int m = 1 + rndInt(2);
             rs = (uint32_t)(iters * 747796405u + 2891336453u) | 1;
             for (int k = 0; k < m; k++) mutate(cand, root);
-            double v = evaluate(cand, opA);
-            if (v > bestV + MARGIN) { bestV = v; best.copyFrom(cand); }
+            evaluateAll(cand, v);
+            double gain = 0, worst = 1e18;
+            for (int k = 0; k < NSTY; k++) { gain += v[k] - bestV[k]; worst = min(worst, v[k] - bestV[k]); }
+            gain /= NSTY;
+            if (gain > MARGIN && worst >= -MINSLACK) { for (int k = 0; k < NSTY; k++) bestV[k] = v[k]; best.copyFrom(cand); }
             iters++;
         }
         string out = format(best);
@@ -695,7 +748,7 @@ int main() {
             int mt = 0, ot = 0, mu = 0, ou = 0;
             for (int t = 0; t < T; t++) { if (root.own[t] == 0) mt++; else if (root.own[t] == 1) ot++; }
             for (int h = 0; h < N; h++) { mu += root.u[0][h]; ou += root.u[1][h]; }
-            fprintf(lf, "t%d ms=%.1f it=%d v=%.1f tri=%d/%d u=%d/%d cmd=%s\n", turnNo, chrono::duration<double, milli>(chrono::steady_clock::now() - t0).count(), iters, bestV, mt, ot, mu, ou, out.c_str());
+            fprintf(lf, "t%d ms=%.1f it=%d v=%.1f tri=%d/%d u=%d/%d cmd=%s\n", turnNo, chrono::duration<double, milli>(chrono::steady_clock::now() - t0).count(), iters, bestV[0], mt, ot, mu, ou, out.c_str());
             fflush(lf);
         }
         cout << out << endl;

@@ -128,3 +128,12 @@ Regles proposees :
   vs boss local : v9 8/24 (33 %), C++ marge 10 14/24 (58 %). Marge 0.5 : 15 % (l'evaluation approuve de mauvais coups).
 - Le simulateur local a deja trompe ; la ladder (>= 60 parties) tranchera.
 - Temps : 30 ms de recherche par tour (mesure max 41 ms avec 38 ms), 850 ms au premier tour.
+
+### 12b. Essais d'amelioration du bot C++ (2026-11-08/09), tous negatifs en local vs boss
+- Resultat de la soumission C++ 41671243 : 41/61 victoires (67 %), rang 648/1034 (Argent 73/348), score 22,04 (boss 32,91).
+- Reglages (horizon 3/8, poids unites/triangles/score, decroissance, marge) : plateau ; marge 4 pire (26/60 contre 38/60 pour marge 10).
+- Adversaire multi-styles (3 styles : v9, spawn-partout, attaquant) : 36/60 vs 38/60, pas de gain (3x moins d'iterations).
+- Passe systematique (bascule de chaque SPAWN + toutes les attaques valides) : 21/60 vs 31/60 sans la passe -> pire.
+  L'evaluation du simulateur approuve de mauvais coups : c'est elle le facteur limitant, pas la recherche.
+- Bruit : deux mesures du meme reglage ont donne 38/60 et 31/60 (recherche limitee par le temps, donc non deterministe).
+- Defauts du code : NSTY=1, SYSTEMATIC=0 (= comportement soumis) ; options SB_NSTY, SB_SYS, SB_MARGIN, ... pour les essais.
