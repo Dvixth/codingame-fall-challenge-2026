@@ -137,3 +137,13 @@ Regles proposees :
   L'evaluation du simulateur approuve de mauvais coups : c'est elle le facteur limitant, pas la recherche.
 - Bruit : deux mesures du meme reglage ont donne 38/60 et 31/60 (recherche limitee par le temps, donc non deterministe).
 - Defauts du code : NSTY=1, SYSTEMATIC=0 (= comportement soumis) ; options SB_NSTY, SB_SYS, SB_MARGIN, ... pour les essais.
+
+### 12c. Le vrai boss de la ligue Argent (2026-11-09) — tests sur serveur reel
+- Outil : `sim/testmany.py FICHIER LANGAGE boss -n 24` (parties de test reelles). Limite reelle : 30 parties de test par 900 s.
+- Bot C++ (soumis) vs vrai boss : 3 victoires / 24 ; v9 : 0 / 16. En local : boss Or 60 %, boss Argent (level2/Boss.cs, compile dans sim/boss2) 90-100 %.
+  Le vrai boss est donc beaucoup plus fort que les deux boss de l'arbitre : le simulateur local ne sert plus a regler le bot.
+- Aucun ADD_PATH, aucune erreur de ligue, aucun depassement de temps dans les 24 journaux : nous sommes elimines (encerclements).
+- Rythme moyen par partie (par tranche de 30 images) : le boss capture 11 / 17 / 16 triangles et spawne 9 / 17 / 16 unites, nous 9 / 9 / 6 captures
+  et 7 / 10 / 6 spawns : il prend l'avantage des les 30-60 premieres images, puis ses encerclements s'accumulent (12,8 contre 3,6 sur 120-149).
+- Mesures plus fines que victoire/defaite contre le boss : part de score finale (C++ 18 %, v9 14 %), score moyen (24 contre 10,6).
+- Classement (1000 joueurs) : 147 Legende (75 % C++, 18 % Rust), 427 Or (59 % C++, 9 % Python), 349 Argent. 574 joueurs ont deja depasse le boss.

@@ -10,3 +10,6 @@ sim/search/obj/
 sim/search/out/
 sim/search/bin/
 cpp/out/
+sim/boss2/obj/
+sim/boss2/out/
+sim/boss2/bin/
