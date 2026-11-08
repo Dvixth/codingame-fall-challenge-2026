@@ -1,12 +1,12 @@
 ﻿# Lance une partie de test sur CodinGame et enregistre le log.
 # Usage : .\test.ps1 [-Opponent boss|default|me|<agent_id>] [-File bot.py] [-Seed 12]
-param([string]$Opponent = "boss", [string]$File = "bot.py", [string]$Seed = "")
+param([string]$Opponent = "boss", [string]$File = "bot.py", [string]$Seed = "", [string]$Language = "Python3")
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $t = (Get-Content -Raw "$env:USERPROFILE\.config\codingame\token").Trim()
 $h = @{ Authorization = "Bearer $t" }
 $api = "https://www.codingame.com/api/v1"
-$body = @{ language = "Python3"; code = [IO.File]::ReadAllText((Join-Path $here $File)); opponents = @($Opponent) }
+$body = @{ language = $Language; code = [IO.File]::ReadAllText((Join-Path $here $File)); opponents = @($Opponent) }
 if ($Seed) { $body.game_options = "seed=$Seed" }
 $json = $body | ConvertTo-Json -Depth 4
 $r = Invoke-RestMethod -Method Post -Headers $h -ContentType "application/json; charset=utf-8" `

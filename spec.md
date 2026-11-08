@@ -114,3 +114,17 @@ Regles proposees :
 - Resultat : v9 + SPAWN_ALL_UNTIL=200 (41637565) : 34/61 = 56 % (v9 : 56/92 = 61 %) -> pas mieux, v9 remise en ligne (bot.py = v9).
 - Le rang/score affiche est fige a 604e / 8.58 pour toutes les soumissions recentes : il ne permet plus de comparer. Gold ouvre le 2026-11-05 09:00 UTC.
 - Pistes non testees : defense contre ATTACK, ouverture plus rapide (premiere capture au tour 1-2), vraie recherche en C# (voir sim/search, prototype qui perd contre le boss).
+
+## 12. Bot C++ (2026-11-08)
+
+- Soumission 41671243 (`cpp/bot.cpp`, g++ -O2 -std=c++17). Compilation locale : WinLibs (winget BrechtSanders.WinLibs.POSIX.UCRT).
+- Constat : un bot de recherche avec politique gloutonne generique (port du prototype C#) perd 0/40 contre la v9 :
+  il ne capture pas assez de triangles (3 a 10 unites au tour 12 contre 31 pour la v9).
+- Solution : la politique de la v9 est portee en C++ (deterministe, Hongrois inclus) et sert (a) de coup de base,
+  (b) de modele de l'adversaire et de politique de deroules (5 tours simules par un simulateur fidele a l'arbitre).
+  Une recherche locale (mutations du premier coup) ne remplace le coup v9 que si l'evaluation gagne plus de 10 points.
+- Detail d'arbitre decouvert : un MOVE vers une maison lointaine avance d'un pas, par le premier voisin plus proche.
+- Mesures locales (seeds 400-500, arbitre officiel) : port pur vs v9 Python 70 % ; avec recherche et marge 10 : 12-0 vs v9 ;
+  vs boss local : v9 8/24 (33 %), C++ marge 10 14/24 (58 %). Marge 0.5 : 15 % (l'evaluation approuve de mauvais coups).
+- Le simulateur local a deja trompe ; la ladder (>= 60 parties) tranchera.
+- Temps : 30 ms de recherche par tour (mesure max 41 ms avec 38 ms), 850 ms au premier tour.
